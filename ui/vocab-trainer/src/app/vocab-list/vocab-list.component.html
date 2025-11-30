@@ -1,0 +1,61 @@
+<div class="tabs-container">
+    <div class="tabs-header">
+        <button [class.active]="activeTab === 'all'" (click)="setActiveTab('all')" style="border-radius: 0%;">
+            All
+        </button>
+
+        <button *ngFor="let vocabCat of vocabCategoriesList"
+                [class.active]="activeTab === 'vocab-category-' + vocabCat.id"
+                (click)="setActiveTab('vocab-category-' + vocabCat.id)"
+                style="border-radius: 0%;">
+            {{ vocabCat.name }}
+        </button>
+    </div>
+
+    <div class="tabs-content">
+        <div *ngIf="activeTab === 'all'" class="tasks-container">
+            <ul class="tasks-display-list">
+                <li *ngFor="let v of pagedVocabList" class="list-item">
+                    <div class="item-name">
+                        <b>{{ v.word }}</b> - {{ v.translation }}
+                        <small *ngIf="v.example"> {{ v.example }} </small>
+                    </div>
+                    <div class="item-buttons">
+                        <button routerLink="/edit-word/{{ v.id }}" routerLinkActive="active">Edit</button>
+                        <button type="button" (click)="deleteWord(v.id)">Delete</button>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="pagination">
+                <button *ngFor="let page of totalPagesArray; let i = index" (click)="changePage(i + 1)"
+                    [class.active]="currentPage === (i + 1)">
+                    {{ i + 1 }}
+                </button>
+            </div>
+        </div>
+
+        <div *ngIf="activeTab !== 'all'" class="tasks-container">
+            <ul class="tasks-display-list">
+                <li *ngIf="pagedVocabByCategoryList.length === 0" class="list-item">No vocabulary words found in this category!</li>
+                <li *ngFor="let v of pagedVocabByCategoryList" class="list-item">
+                    <div class="item-name">
+                        <b>{{ v.word }}</b> - {{ v.translation }}
+                        <small *ngIf="v.example"> {{ v.example }} </small>
+                    </div>
+                    <div class="item-buttons">
+                        <button routerLink="/edit-word/{{ v.id }}" routerLinkActive="active">Edit</button>
+                        <button type="button" (click)="deleteWord(v.id)">Delete</button>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="pagination">
+                <button *ngFor="let page of totalFilteredPagesArray; let i = index" (click)="changeFilteredPage(i + 1)"
+                    [class.active]="currentPage === (i + 1)">
+                    {{ i + 1 }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

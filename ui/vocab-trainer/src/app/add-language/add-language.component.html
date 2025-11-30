@@ -1,0 +1,14 @@
+<main class="form-container">
+    <h2>Add Language </h2>
+    <form (submit)="addLanguage(); $event.preventDefault()" class="vocab-form">
+        <div class="form-row">
+            <input placeholder="Language Name" [(ngModel)]="updatedLanguage.name" name="name" required />
+        </div>
+        <div class="form-buttons">
+            <button type="submit" [disabled]="!updatedLanguage.name">
+                Add
+            </button>
+            <button *ngIf="editingWordId" (click)="cancelEdit()" type="button">Cancel</button>
+        </div>
+    </form>
+</main>

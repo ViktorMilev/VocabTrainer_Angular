@@ -1,0 +1,31 @@
+<div class="question-form">
+  <h2>Add New Question</h2>
+
+  <form (ngSubmit)="save()" class="quiz-question-form">
+
+    <label>Language</label>
+    <select [(ngModel)]="model.language_id" name="language_id" required>
+      <option *ngFor="let lang of languagesList" [value]="lang.id">
+        {{ lang.name }}
+      </option>
+    </select>
+
+    <label>Word</label>
+    <input type="text" [(ngModel)]="model.word" name="word" placeholder="Enter the word" required />
+
+    <label>Translation</label>
+    <input type="text" [(ngModel)]="model.translation" name="translation" placeholder="Enter the translation" required />
+
+    <label>Example</label>
+    <textarea [(ngModel)]="model.example" name="example" placeholder="Optional example sentence"></textarea>
+
+    <label>Category</label>
+    <input type="text" [(ngModel)]="model.category" name="category" placeholder="Enter category" required />
+
+    <label>Proficiency</label>
+    <input type="number" [(ngModel)]="model.proficiency" name="proficiency" placeholder="Set proficiency level" min="0" />
+
+    <button type="submit">Add</button>
+    <button (click)="cancelEdit()" type="button">Cancel</button>
+  </form>
+</div>

@@ -1,0 +1,14 @@
+<main class="form-container">
+    <h2>Edit Category </h2>
+    <form (submit)="editCategory(); $event.preventDefault()" class="vocab-form">
+        <div class="form-row">
+            <input placeholder="Category Name" [(ngModel)]="updatedCategory.name" name="name" required />
+        </div>
+        <div class="form-buttons">
+            <button type="submit" [disabled]="!updatedCategory.name">
+                {{ editingWordId ? 'Update' : 'Add' }}
+            </button>
+            <button *ngIf="editingWordId" (click)="cancelEdit()" type="button">Cancel</button>
+        </div>
+    </form>
+</main>

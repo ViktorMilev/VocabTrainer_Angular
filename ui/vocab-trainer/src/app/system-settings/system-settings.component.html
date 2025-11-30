@@ -1,0 +1,119 @@
+<div class="tabs-container">
+    <div class="tabs-header">
+        <button [class.active]="activeTab === 'categories'" (click)="setActiveTab('categories')"
+            style="border-radius: 0%;">
+            Categories
+        </button>
+
+        <button [class.active]="activeTab === 'languages'" (click)="setActiveTab('languages')"
+            style="border-radius: 0%;">
+            Languages
+        </button>
+
+        <button [class.active]="activeTab === 'questions'" (click)="setActiveTab('questions')"
+            style="border-radius: 0%;">
+            Quiz Questions
+        </button>
+
+        <button [class.active]="activeTab === 'other'" (click)="setActiveTab('other')" style="border-radius: 0%;">
+            Other Settings
+        </button>
+    </div>
+
+    <div class="tabs-content">
+
+        <div *ngIf="activeTab === 'categories'" class="tasks-container">  
+            <div class="add-category-box">
+                <button routerLink="/add-category" routerLinkActive="active">Create New</button>
+            </div>
+            
+            <ul class="tasks-display-list">
+                <li *ngFor="let category of pagedCategoriesList" class="list-item">
+                    <div class="item-name">
+                        <b>{{ category.name }}</b>
+                    </div>
+                    <div class="item-buttons">
+                        <button routerLink="/edit-category/{{ category.id }}" routerLinkActive="active">Edit</button>
+                        <button type="button" (click)="deleteCategory(category.id)">Delete</button>
+                    </div>
+                </li>
+
+            </ul>
+
+            <div class="pagination">
+                <button *ngFor="let page of totalCatPagesArray; let i = index" 
+                    (click)="changeCategoryPage(i + 1)"
+                    [class.active]="currentCatPage === (i + 1)">
+                    {{ i + 1 }}
+                </button>
+            </div>
+        </div>
+
+        <div *ngIf="activeTab === 'languages'" class="tasks-container">  
+            <div class="add-language-box">
+                <button routerLink="/add-language" routerLinkActive="active">Create New</button>
+            </div>
+
+            <ul class="tasks-display-list">
+                <li *ngFor="let lang of pagedLanguagesList" class="list-item">
+                    <div class="item-name">
+                        <b>{{ lang.name }}</b>
+                    </div>
+                    <div class="item-buttons">
+                        <button routerLink="/edit-language/{{ lang.id }}" routerLinkActive="active">Edit</button>
+                        <button type="button" (click)="deleteLanguage(lang.id)">Delete</button>
+                    </div>
+                </li>
+
+            </ul>
+
+            <div class="pagination">
+                <button *ngFor="let page of totalLangPagesArray; let i = index" (click)="changeLangPage(i + 1)"
+                    [class.active]="currentLangPage === (i + 1)">
+                    {{ i + 1 }}
+                </button>
+            </div>
+        </div>
+
+        <div *ngIf="activeTab === 'questions'" class="tasks-container" style="margin-top: 1rem; padding: 0.5rem;">
+            <div class="add-question-box" style="margin-bottom: 1rem;">
+                <button routerLink="/add-quiz-question" routerLinkActive="active">Create New Question</button>
+            </div>
+
+            <div class="form-row" style="margin-bottom: 1rem;">
+                <label>Select Language</label>
+                <select [(ngModel)]="questionsLangFilter" name="questionsLanguage" (ngModelChange)="applyQuestionFilter()">
+                    <option [ngValue]="null">All Languages</option>
+                    <option *ngFor="let lang of languagesList" [ngValue]="lang.id">{{ lang.name }}</option>
+                </select>
+            </div>
+
+            <ul class="tasks-display-list">
+                <li *ngFor="let q of pagedQuestionsList" class="list-item">
+                    <div class="item-name">
+                        <b>{{ q.word }}</b>
+                        <span style="margin-left: 0.25rem; opacity: 0.4;">({{ q.language_name }})</span>
+                    </div>
+                    <div class="item-buttons">
+                        <button routerLink="/edit-quiz-question/{{ q.id }}" routerLinkActive="active">Edit</button>
+                        <button type="button" (click)="deleteQuestion(q.id)">Delete</button>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="pagination">
+                <button *ngFor="let page of totalQuestionPagesArray; let i = index"
+                        (click)="changeQuestionsPage(i + 1)"
+                        [class.active]="currentQuestionPage === (i + 1)">
+                    {{ i + 1 }}
+                </button>
+            </div>
+        </div>
+
+        <div *ngIf="activeTab === 'other'">
+            <h3>Other Settings</h3>
+            <p>Additional configuration options will appear here.</p>
+        </div>
+
+    </div>
+</div>
